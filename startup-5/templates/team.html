@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team - SkillMirror</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #00bcd4;
+      --bg-color: #0a0a0a;
+      --card-bg: #121212;
+      --text-color: #fff;
+      --secondary-text: #bbb;
+    }
+
+    body.light-theme {
+      --primary-color: #0077b6;
+      --bg-color: #f9f9f9;
+      --card-bg: #ffffff;
+      --text-color: #111;
+      --secondary-text: #555;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.4s ease;
+      padding-top: 70px;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255,255,255,0.9);
+    }
+
+    .navbar-brand {
+      color: var(--primary-color) !important;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .theme-toggle, .back-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--card-bg);
+      color: var(--text-color);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-left: 8px;
+    }
+
+    .theme-toggle:hover, .back-btn:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .team-section {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .team-section h2 {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .team-section p {
+      color: var(--secondary-text);
+      margin-bottom: 40px;
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 2rem 1rem;
+      box-shadow: 0 0 25px rgba(0,188,212,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 35px rgba(0,188,212,0.25);
+    }
+
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid var(--primary-color);
+      object-fit: cover;
+    }
+
+    .team-card h4 {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-color);
+    }
+
+    .team-card span {
+      color: var(--primary-color);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .team-card p {
+      color: var(--secondary-text);
+      font-size: 0.95rem;
+      min-height: 70px;
+    }
+
+    .social-icons a {
+      color: var(--text-color);
+      font-size: 1.2rem;
+      margin: 0 6px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 767px) {
+      .team-card {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="navbar-brand" href="/">SkillMirror</a>
+      <div class="d-flex align-items-center">
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <button class="back-btn" onclick="goBack()">⬅️ Back</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Team Section -->
+  <section class="team-section container">
+    <h2>👩‍💻 Meet Our Team</h2>
+    <p>We’re a passionate group of innovators working together to build smart AI-driven experiences.</p>
+
+    <div class="row justify-content-center g-4">
+      <!-- Member 1 -->
+<div class="col-md-4">
+  <div class="team-card">
+    <img 
+      src="{{ url_for('static', filename='images/Uzair.jpg') }}" 
+      onerror="this.onerror=null;this.src='c:\Users\me\Desktop\img Uzair.jpg';"
+      alt="Muhammad Uzair Tahir">
+    <h4>Muhammad Uzair Tahir</h4>
+ <span>AI Engineer</span>
+          <p>Works on model integration and ensures the AI runs efficiently within the system.</p>
+          <div class="social-icons">
+          <a href="https://www.linkedin.com/in/muhammad-uzairtahir-b022a4257?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+            <a href="https://www.instagram.com/uzair.tahir.1238?utm_source=qr&igsh=aGo3ZDM4c2U3OW55"><i class="bi bi-instagram"></i></a>
+         </div>
+  </div>
+</div>
+
+      <!-- Member 2 -->
+<div class="col-md-4">
+  <div class="team-card">
+    <img 
+      src="{{ url_for('static', filename='images/zubair.jpg') }}" 
+      onerror="this.onerror=null;this.src='c:\Users\me\Desktop\img zubair.jpg';"
+      alt="Muhammad Zubair Tahir">
+    <h4>Muhammad Zubair Tahir</h4>
+    <span>UI/UX Designer</span>
+    <p>Designs seamless and modern user interfaces that make SkillMirror visually appealing and user-friendly.</p>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/zubair-tahir-7209482a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+      <a href="#"><i class="bi bi-github"></i></a>
+      <a href="https://www.instagram.com/muhammadzubairmuhammadtahir?utm_source=qr&igsh=MXEwOWV4MnlwMDRqaQ=="><i class="bi bi-instagram"></i></a>
+    </div>
+  </div>
+</div>
+
+      <!-- Member 3 -->
+<div class="col-md-4">
+  <div class="team-card">
+    <img 
+      src="{{ url_for('static', filename='images/Saqib.jpg') }}" 
+      onerror="this.onerror=null;this.src='c:\Users\me\Desktop\img Saqib.jpg';"
+      alt="Muhammad Saqib Tahir">
+    <h4>Muhammad Saqib Tahir</h4>
+     <span>Backend Engineer</span>
+          <p>Handles backend logic, APIs, and ensures smooth communication between AI and front-end.</p>
+         <div class="social-icons">
+      <a href="https://www.linkedin.com/in/saqib-tahir-849b24258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+      <a href="#"><i class="bi bi-github"></i></a>
+      <a href="https://www.instagram.com/saqibtahir325?utm_source=qr&igsh=MXQyaHQwOWY0bHB4Zw=="><i class="bi bi-instagram"></i></a>
+    </div>
+  </div>
+</div>
+</div>
+  </section>
+
+  <!-- Bootstrap JS & Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <script>
+    // Theme toggle same as main page
+    const toggleButton = document.getElementById('themeToggle');
+    const body = document.body;
+    toggleButton.addEventListener('click', () => {
+      body.classList.toggle('light-theme');
+      toggleButton.textContent = body.classList.contains('light-theme') ? '🌞' : '🌙';
+    });
+
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>

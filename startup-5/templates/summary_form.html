@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Summary Generator - SkillMirror</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #00bcd4;
+      --bg-color: #0a0a0a;
+      --card-bg: #121212;
+      --text-color: #fff;
+      --secondary-text: #bbb;
+    }
+
+    body.light-theme {
+      --primary-color: #0077b6;
+      --bg-color: #f9f9f9;
+      --card-bg: #ffffff;
+      --text-color: #111;
+      --secondary-text: #555;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.4s ease;
+      padding-top: 70px;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255,255,255,0.9);
+    }
+
+    .navbar-brand {
+      color: var(--primary-color) !important;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .theme-toggle, .back-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--card-bg);
+      color: var(--text-color);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-left: 8px;
+    }
+
+    .theme-toggle:hover, .back-btn:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .generator-container {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .generator-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,188,212,0.12);
+      max-width: 900px;
+      width: 100%;
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .generator-card h2 {
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .generator-card p {
+      text-align: center;
+      color: var(--secondary-text);
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 15px;
+      resize: none;
+      transition: all 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 8px var(--primary-color);
+    }
+
+    button.generate-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      background: var(--primary-color);
+      transition: 0.3s;
+    }
+
+    button.generate-btn:hover {
+      background: #0197a9;
+      transform: translateY(-1px);
+    }
+
+    #result {
+      margin-top: 25px;
+      padding: 20px;
+      background: var(--bg-color);
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      color: var(--text-color);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Make summary headings white specifically in dark-theme */
+    body:not(.light-theme) .summary-section h3,
+    body:not(.light-theme) .summary-section h4 {
+      color: #ffffff !important;
+    }
+
+    /* Make summary heading still primary color in light-theme */
+    body.light-theme .summary-section h3 {
+      color: var(--primary-color) !important;
+    }
+
+    /* Professional small table inside summary */
+    .summary-skill-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .summary-skill-table th, .summary-skill-table td {
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    body.light-theme .summary-skill-table th, body.light-theme .summary-skill-table td {
+      border-color: rgba(0,0,0,0.08);
+    }
+    .summary-skill-table thead th {
+      background: linear-gradient(90deg, rgba(0,188,212,0.12), rgba(0,188,212,0.06));
+      font-weight: 700;
+    }
+
+    canvas {
+      margin-top: 25px;
+      width: 100%;
+      height: 300px;
+    }
+
+    .table {
+      margin-top: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table thead {
+      background-color: var(--primary-color);
+      color: #fff;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .close-btn {
+      background: var(--primary-color);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 8px 16px;
+      float: right;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #0197a9;
+    }
+
+    .summary-section h4 {
+      color: var(--primary-color);
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    .summary-section p {
+      margin-bottom: 10px;
+      color: var(--secondary-text);
+    }
+
+    @media (max-width: 767px) {
+      .generator-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+
+<body class="dark-theme">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="navbar-brand" href="/">SkillMirror</a>
+      <div class="d-flex align-items-center">
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <button class="back-btn" onclick="goBack()">⬅️ Back</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="generator-container">
+    <div class="generator-card">
+      <h2>🚀 AI Career Summary Generator</h2>
+      <p>Answer a few questions to get your professional AI-generated summary.</p>
+
+      <label>Your Full Name</label>
+      <input type="text" id="name" placeholder="e.g. Zubair Tahir">
+
+      <label>1. What motivates you most?</label>
+      <textarea id="q1" rows="2" placeholder="e.g. Learning new technologies, solving complex problems..."></textarea>
+
+      <label>2. How do you prefer to work?</label>
+      <textarea id="q2" rows="2" placeholder="e.g. Collaboratively in a team, independently, under deadlines..."></textarea>
+
+      <label>3. Which type of activities do you enjoy?</label>
+      <textarea id="q3" rows="2" placeholder="e.g. Coding, designing, analyzing, managing..."></textarea>
+
+      <label>4. What are your biggest strengths?</label>
+      <textarea id="q4" rows="2" placeholder="e.g. Creativity, leadership, communication, adaptability..."></textarea>
+
+      <label>5. How do you define success?</label>
+      <textarea id="q5" rows="2" placeholder="e.g. Achieving goals, creating impact, personal growth..."></textarea>
+
+      <button class="generate-btn" onclick="generateSummary()">Generate Summary</button>
+
+      <div id="result" aria-live="polite"></div>
+      <canvas id="skillChart"></canvas>
+      <div id="skillTable"></div>
+
+      <div class="d-flex justify-content-between mt-3">
+        <button class="theme-toggle" id="downloadBtn" style="display:none;">💾 Download PDF</button>
+        <button class="theme-toggle" id="fullscreenBtn" style="display:none;" data-bs-toggle="modal" data-bs-target="#summaryModal">🖥️ Full Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Modal -->
+  <div class="modal fade" id="summaryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <button class="close-btn" data-bs-dismiss="modal">✖ Exit Full Screen</button>
+        <div id="modalSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    
+
+    function goBack() {
+      window.history.back();
+    }
+
+    let chartInstance;
+
+    // Compute skill fit values deterministically from answers (so same values are used in summary and chart)
+    function computeSkillValues(answers) {
+      const categories = ["Creativity", "Leadership", "Teamwork", "Problem Solving", "Adaptability"];
+      const combined = answers.join(" ").toLowerCase();
+      // Assign priority matches: if answer mentions the skill, give high score; else pseudo-random but deterministic based on string
+      const values = categories.map((skill, idx) => {
+        if (combined.includes(skill.toLowerCase())) return 9;
+        // deterministic pseudo-random: use char codes from combined
+        let seed = 0;
+        for (let i = 0; i < combined.length; i += (idx + 3)) seed += combined.charCodeAt(i) || 0;
+        // normalize seed to 5..8
+        const val = 5 + (seed % 4); // gives 5-8
+        return val;
+      });
+      return { categories, values };
+    }
+
+    async function generateSummary() {
+      const name = document.getElementById("name").value.trim();
+      const answers = [];
+      for (let i = 1; i <= 5; i++) answers.push(document.getElementById("q" + i).value.trim());
+
+      if (!name || answers.some(a => !a)) {
+        document.getElementById("result").innerHTML =
+          "<span style='color:#f87171;'>⚠️ Please fill in all fields.</span>";
+        return;
+      }
+
+      document.getElementById("result").innerHTML =
+        "<p class='loading'>⏳ Generating your professional summary...</p>";
+      document.getElementById("downloadBtn").style.display = 'none';
+      document.getElementById("fullscreenBtn").style.display = 'none';
+
+      try {
+        // Send to server (same as your previous code)
+        const res = await fetch('/generate_summary', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, answers })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          document.getElementById("result").innerHTML = `<span style='color:#f87171;'>${data.error}</span>`;
+          return;
+        }
+
+        // Compute skill values and build a small professional table to include INSIDE the summary
+        const { categories, values } = computeSkillValues(answers);
+
+        // Create a small table HTML (professional)
+        let summarySkillTable = `<table class="summary-skill-table" role="table" aria-label="Skill Fit Table">
+          <thead><tr><th>Skill</th><th style="width:90px;text-align:center">Score (0-10)</th><th style="width:140px">Level</th></tr></thead><tbody>`;
+        categories.forEach((skill, i) => {
+          const score = values[i];
+          const level = score >= 9 ? 'Excellent' :
+                        score >= 7 ? 'Good' :
+                        score >= 5 ? 'Average' : 'Needs Improvement';
+          summarySkillTable += `<tr><td>${skill}</td><td style="text-align:center;font-weight:700">${score}</td><td>${level}</td></tr>`;
+        });
+        summarySkillTable += `</tbody></table>`;
+
+        // Format the summary with the skill table embedded
+        const safeSummaryText = (data.summary || '').replace(/\n/g, '<br>');
+        const formattedSummary = `
+          <div class="summary-section">
+            <h3>💼 Career Summary for ${escapeHtml(name)}</h3>
+            <p style="color:var(--secondary-text);">${safeSummaryText}</p>
+
+            <h4>🔎 Skill Fit Overview</h4>
+            ${summarySkillTable}
+          </div>
+        `;
+
+        document.getElementById("result").innerHTML = formattedSummary;
+        document.getElementById("modalSummary").innerHTML = formattedSummary;
+
+        // Show buttons
+        document.getElementById("downloadBtn").style.display = 'inline-block';
+        document.getElementById("fullscreenBtn").style.display = 'inline-block';
+
+        // Render chart and bottom table using the same values
+        generateSkillChart(categories, values);
+        renderBottomSkillTable(categories, values);
+
+      } catch (err) {
+        document.getElementById("result").innerHTML =
+          `<span style='color:#f87171;'>Error: ${err.message}</span>`;
+      }
+    }
+
+    // Escape HTML to avoid XSS when inserting user input
+    function escapeHtml(text) {
+      var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    function generateSkillChart(categories, values) {
+      const ctx = document.getElementById('skillChart');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: categories,
+          datasets: [{
+            label: 'Skill Fit Score',
+            data: values,
+            backgroundColor: 'rgba(0,188,212,0.6)',
+            borderColor: '#00bcd4',
+            borderWidth: 2,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: 10,
+              ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-color') || '#fff' },
+              grid: { color: 'rgba(255,255,255,0.06)' }
+            },
+            x: {
+              ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-color') || '#fff' },
+              grid: { color: 'rgba(255,255,255,0.03)' }
+            }
+          },
+          plugins: { legend: { labels: { color: getComputedStyle(document.body).getPropertyValue('--text-color') || '#fff' } } }
+        }
+      });
+    }
+
+    function renderBottomSkillTable(categories, values) {
+      let tableHTML = `<table class='table table-striped text-center'>
+        <thead><tr><th>Skill</th><th>Score</th><th>Level</th></tr></thead><tbody>`;
+      categories.forEach((skill, i) => {
+        const level = values[i] >= 9 ? 'Excellent' :
+                      values[i] >= 7 ? 'Good' :
+                      values[i] >= 5 ? 'Average' : 'Needs Improvement';
+        tableHTML += `<tr><td>${skill}</td><td>${values[i]}</td><td>${level}</td></tr>`;
+      });
+      tableHTML += '</tbody></table>';
+      document.getElementById("skillTable").innerHTML = tableHTML;
+    }
+
+    // PDF Download - produces selectable, wrapped text PDF (multi-page)
+    document.getElementById('downloadBtn').addEventListener('click', async () => {
+      // Gather content text (we use innerText to get plain, copyable text)
+      const title = "SkillMirror - AI Career Summary";
+      const contentNode = document.getElementById("result");
+      const rawText = contentNode.innerText || contentNode.textContent || "";
+
+      // Use jsPDF to create text-based PDF so text is selectable
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const margin = 40;
+      const maxLineWidth = pageWidth - margin * 2;
+      const titleFontSize = 16;
+      const bodyFontSize = 11;
+      let cursorY = 40;
+
+      // Title
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(titleFontSize);
+      doc.text(title, margin, cursorY);
+      cursorY += 24;
+
+      // Add a small separator
+      doc.setDrawColor(200);
+      doc.setLineWidth(0.5);
+      doc.line(margin, cursorY, pageWidth - margin, cursorY);
+      cursorY += 16;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(bodyFontSize);
+
+      // Split full text into lines that fit page width
+      const lines = doc.splitTextToSize(rawText, maxLineWidth);
+
+      const lineHeight = bodyFontSize * 1.4;
+      for (let i = 0; i < lines.length; i++) {
+        if (cursorY + lineHeight > doc.internal.pageSize.getHeight() - margin) {
+          doc.addPage();
+          cursorY = margin;
+        }
+        doc.text(lines[i], margin, cursorY);
+        cursorY += lineHeight;
+      }
+
+      // Save
+      doc.save("SkillMirror_Career_Summary.pdf");
+    });
+  </script>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>

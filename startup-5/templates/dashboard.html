@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - SkillMirror</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #00bcd4;
+      --text-color: #fff;
+      --bg-color: #0a0a0a;
+      --card-bg: #121212;
+      --secondary-text: #bbb;
+    }
+
+    body.light-theme {
+      --bg-color: #f9f9f9;
+      --text-color: #111;
+      --card-bg: #ffffff;
+      --primary-color: #0077b6;
+      --secondary-text: #555;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.5s ease;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255,255,255,0.9);
+    }
+
+    .navbar-brand {
+      color: var(--primary-color) !important;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--primary-color);
+    }
+
+    .dashboard-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6rem 1rem 2rem;
+      gap: 2rem;
+    }
+
+    @media(min-width: 992px) {
+      .dashboard-container {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+    }
+
+    .dashboard-card, .summary-card, .career-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,188,212,0.3);
+      padding: 2.5rem;
+      flex: 1 1 500px;
+      max-width: 600px;
+      animation: fadeSlideUp 1s ease forwards;
+      backdrop-filter: blur(15px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 400px;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h3 {
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    textarea.form-control, input.form-control {
+      background: rgba(255,255,255,0.05) !important;
+      color: #ffffff !important;
+      border: 1px solid var(--secondary-text);
+      border-radius: 10px;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+
+    body.light-theme textarea.form-control,
+    body.light-theme input.form-control {
+      background: rgba(0,0,0,0.03) !important;
+      color: #000000 !important;
+    }
+
+    textarea.form-control::placeholder,
+    input.form-control::placeholder {
+      color: var(--secondary-text);
+      opacity: 1;
+    }
+
+    textarea.form-control:focus,
+    input.form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 8px var(--primary-color);
+      background: rgba(255,255,255,0.1);
+    }
+
+    button.btn-primary {
+      background: var(--primary-color);
+      border: none;
+      font-weight: 600;
+      border-radius: 10px;
+      width: 100%;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+
+    button.btn-primary:hover {
+      background: #0197a9;
+      transform: scale(1.02);
+    }
+
+    .response-box {
+      display: none;
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      margin-top: 1rem;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      max-height: 250px;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+    }
+
+    body.light-theme .response-box {
+      background: rgba(255,255,255,0.85);
+      color: var(--text-color);
+    }
+
+    .summary-btn {
+      background: var(--primary-color);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.7rem 1.5rem;
+      transition: all 0.3s;
+      text-decoration: none;
+      width: 100%;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .summary-btn:hover {
+      background: #0197a9;
+    }
+
+    .summary-card p, .career-card p {
+      text-align: center;
+      color: var(--secondary-text);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Fullscreen Mode */
+    .fullscreen {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      width: 100%;
+      height: 100%;
+      background: var(--card-bg);
+      overflow-y: auto;
+      padding: 3rem;
+      border-radius: 0;
+    }
+
+    .fullscreen-toggle {
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .fullscreen-toggle:hover {
+      color: #00ffff;
+    }
+  </style>
+</head>
+
+<body class="dark-theme">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('home') }}">SkillMirror</a>
+    <div class="d-flex align-items-center">
+      <button class="theme-toggle me-3" id="themeToggle">🌙</button>
+      <span class="me-3">👋 {{ username }}</span>
+      <a href="{{ url_for('home') }}" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Dashboard -->
+<div class="dashboard-container">
+
+  <!-- Ask AI Card -->
+  <div class="dashboard-card" id="askCard">
+    <button class="fullscreen-toggle" onclick="toggleFullscreen('askCard')">⛶</button>
+    <h3>Ask SkillMirror</h3>
+    <textarea id="question" class="form-control mb-3" rows="6" placeholder="Type your question..."></textarea>
+    <button class="btn btn-primary" onclick="askAI()">Ask</button>
+    <div id="responseBox" class="response-box"></div>
+  </div>
+
+  <!-- Career Summary Card -->
+  <div class="summary-card">
+    <h3>Career Summary</h3>
+    <p>Generate a personalized career summary based on your profile.</p>
+    <a href="{{ url_for('summary_form') }}" class="summary-btn btn-lg">Generate Now</a>
+  </div>
+
+  <!-- AI Career Path Predictor -->
+  <div class="career-card" id="careerCard">
+    <button class="fullscreen-toggle" onclick="toggleFullscreen('careerCard')">⛶</button>
+    <h3>AI Career Path Predictor</h3>
+    <p>Discover the best career paths based on your degree, interests, and skills.</p>
+    <input type="text" id="degree" class="form-control mb-2" placeholder="Enter your degree (e.g. BS Computer Science)">
+    <input type="text" id="interests" class="form-control mb-2" placeholder="Your main interests (e.g. AI, design, finance)">
+    <input type="text" id="subjects" class="form-control mb-2" placeholder="Favorite subjects (e.g. Math, Programming)">
+    <input type="text" id="skills" class="form-control mb-2" placeholder="Soft skills (e.g. communication, teamwork)">
+    <button class="btn btn-primary" onclick="predictCareer()">Predict Career Paths</button>
+    <div id="careerResponse" class="response-box"></div>
+  </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+ 
+
+  // Ask AI
+  async function askAI() {
+    const q = document.getElementById('question').value.trim();
+    const box = document.getElementById('responseBox');
+    if (!q) return alert("Please type a question!");
+    box.style.display = "block";
+    box.innerHTML = "⏳ Thinking...";
+    try {
+      const res = await axios.post("/ask", { question: q });
+      box.innerHTML = "<strong>💡 AI Response:</strong><br><br>" + res.data.answer;
+    } catch {
+      box.innerHTML = "<span style='color:red'>Error contacting AI.</span>";
+    }
+  }
+
+  // Career Path Predictor
+  async function predictCareer() {
+    const degree = document.getElementById('degree').value.trim();
+    const interests = document.getElementById('interests').value.trim();
+    const subjects = document.getElementById('subjects').value.trim();
+    const skills = document.getElementById('skills').value.trim();
+    const box = document.getElementById('careerResponse');
+
+    if (!degree || !interests || !subjects || !skills)
+      return alert("Please fill in all fields!");
+
+    box.style.display = "block";
+    box.innerHTML = "🔍 Analyzing your profile...";
+    try {
+      const res = await axios.post("/predict_career", {
+        degree, interests, subjects, skills
+      });
+
+      const formatted = res.data.predictions
+        .replaceAll("\n", "<br>")
+        .replaceAll("1.", "<br><strong>1.</strong>")
+        .replaceAll("2.", "<br><strong>2.</strong>")
+        .replaceAll("3.", "<br><strong>3.</strong>");
+
+      box.innerHTML = `
+        <h5>🎯 AI Career Recommendations</h5>
+        <hr>
+        <div style="line-height:1.8">${formatted}</div>
+        <br>
+        <em style="color:#00bcd4;">✨ Tailored by SkillMirror AI</em>
+      `;
+    } catch {
+      box.innerHTML = "<span style='color:red'>Error generating career paths.</span>";
+    }
+  }
+
+  // Universal Fullscreen toggle
+  function toggleFullscreen(cardId) {
+    const card = document.getElementById(cardId);
+    card.classList.toggle('fullscreen');
+  }
+</script>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>

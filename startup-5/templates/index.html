@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SkillMirror - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <style>
+    :root {
+      --primary-color: #00bcd4;
+      --text-color: #fff;
+      --bg-color: #0a0a0a;
+      --secondary-text: #ccc;
+      --card-bg: #121212;
+    }
+
+    body.light-theme {
+      --bg-color: #f9f9f9;
+      --text-color: #111;
+      --secondary-text: #555;
+      --primary-color: #0077b6;
+      --card-bg: #fff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      transition: all 0.5s ease;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      transition: background 0.5s;
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .navbar-brand {
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: var(--primary-color) !important;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 5rem 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, var(--primary-color) 0%, transparent 70%);
+      animation: glow 8s infinite linear;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    @keyframes glow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      max-width: 600px;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeSlideUp 1.2s ease forwards;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--secondary-text);
+      margin-top: 1rem;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+      z-index: 1;
+      opacity: 0;
+      transform: translateX(50px);
+      animation: fadeSlideLeft 1.3s ease forwards 0.5s;
+    }
+
+    .hero-image img {
+      width: 90%;
+      max-width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 188, 212, 0.5);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeSlideUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideLeft { to { opacity: 1; transform: translateX(0); } }
+
+    /* Features Section */
+    .features-section {
+      padding: 5rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .features-section h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 3rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 188, 212, 0.2);
+      padding: 2rem;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      height: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(0, 188, 212, 0.4);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+/* 🔹 OUR TEAM Section Styling */
+.team-section {
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(145deg, var(--bg-color), var(--card-bg));
+}
+
+.team-section h2 {
+  font-size: 2.3rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.team-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.team-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.2);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+  flex: 1 1 300px; /* Minimum width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* Makes height uniform */
+  min-height: 380px; /* 🔹 Force equal card height */
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.4);
+}
+
+.team-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  border: 3px solid var(--primary-color);
+  object-fit: cover;
+}
+
+.team-card h5 {
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.team-card p {
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--secondary-text);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 3rem;
+      transition: color 0.3s;
+    }
+
+    body.light-theme footer {
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 { font-size: 2.2rem; }
+      .hero-image img { width: 100%; }
+    }
+  </style>
+</head>
+
+<body class="dark-theme">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">SkillMirror</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav me-3">
+          <li class="nav-item">
+            <a class="nav-link text-light" href="{{ url_for('team') }}">Our Team</a>
+          </li>
+        </ul>
+
+        <button class="theme-toggle me-3" id="themeToggle" title="Toggle Light/Dark Mode">
+          🌙
+        </button>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light me-2">Login</a>
+        <a href="{{ url_for('signup') }}" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section container">
+    <div class="hero-text">
+      <h1>Empower Your Career with AI</h1>
+      <p>SkillMirror is your AI-powered career and learning advisor. Discover new skills, get personalized insights, and shape your future through intelligent recommendations.</p>
+      <a href="{{ url_for('login') }}" class="btn btn-lg btn-primary mt-3 px-4 py-2">Get Started</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="{{ url_for('static', filename='images/ai-career.jpg') }}" 
+           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80';"
+           alt="AI Career" class="img-fluid rounded shadow">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section container">
+    <h2>Why Choose SkillMirror?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon">🤖</div>
+          <h5>AI Career Guidance</h5>
+          <p>Get AI-driven advice to match your skills with the right career opportunities tailored just for you.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon">📚</div>
+          <h5>Personalized Learning Paths</h5>
+          <p>Receive curated learning paths and course suggestions to enhance your professional growth step-by-step.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon">📈</div>
+          <h5>Real-Time Skill Insights</h5>
+          <p>Track your skills, analyze your strengths, and identify areas for improvement through AI analytics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section container">
+    <h2>👩‍💻 Meet Our Team</h2>
+    <p>We’re a passionate group of innovators working together to build smart AI-driven experiences.</p>
+<!-- ✅ Bootstrap Icons CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <div class="row justify-content-center g-4">
+      <!-- Member 1 -->
+<div class="col-md-4">
+  <div class="team-card">
+    <img 
+      src="{{ url_for('static', filename='images/Uzair.jpg') }}" 
+      onerror="this.onerror=null;this.src='c:\Users\me\Desktop\img Uzair.jpg';"
+      alt="Muhammad Uzair Tahir">
+    <h4>Muhammad Uzair Tahir</h4>
+ <span>AI Engineer</span>
+          <p>Works on model integration and ensures the AI runs efficiently within the system.</p>
+          <div class="social-icons">
+          <a href="https://www.linkedin.com/in/muhammad-uzairtahir-b022a4257?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+            <a href="https://www.instagram.com/uzair.tahir.1238?utm_source=qr&igsh=aGo3ZDM4c2U3OW55"><i class="bi bi-instagram"></i></a>
+         </div>
+  </div>
+</div>
+           <!-- Member 2 -->
+<div class="col-md-4">
+  <div class="team-card">
+    <img 
+      src="{{ url_for('static', filename='images/zubair.jpg') }}" 
+      onerror="this.onerror=null;this.src='c:\Users\me\Desktop\img zubair.jpg';"
+      alt="Muhammad Zubair Tahir">
+    <h4>Muhammad Zubair Tahir</h4>
+    <span>UI/UX Designer</span>
+    <p>Designs seamless and modern user interfaces that make SkillMirror visually appealing and user-friendly.</p>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/zubair-tahir-7209482a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+      <a href="#"><i class="bi bi-github"></i></a>
+      <a href="https://www.instagram.com/muhammadzubairmuhammadtahir?utm_source=qr&igsh=MXEwOWV4MnlwMDRqaQ=="><i class="bi bi-instagram"></i></a>
+    </div>
+  </div>
+</div>
+
+ <!-- Member 3 -->
+<div class="col-md-4">
+  <div class="team-card">
+    <img 
+      src="{{ url_for('static', filename='images/Saqib.jpg') }}" 
+      onerror="this.onerror=null;this.src='c:\Users\me\Desktop\img Saqib.jpg';"
+      alt="Muhammad Saqib Tahir">
+    <h4>Muhammad Saqib Tahir</h4>
+     <span>Backend Engineer</span>
+          <p>Handles backend logic, APIs, and ensures smooth communication between AI and front-end.</p>
+         <div class="social-icons">
+      <a href="https://www.linkedin.com/in/saqib-tahir-849b24258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+      <a href="#"><i class="bi bi-github"></i></a>
+      <a href="https://www.instagram.com/saqibtahir325?utm_source=qr&igsh=MXQyaHQwOWY0bHB4Zw=="><i class="bi bi-instagram"></i></a>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>© 2025 SkillMirror. Empowering Careers with AI.</footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>
